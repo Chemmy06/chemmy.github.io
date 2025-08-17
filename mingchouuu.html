@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anh yêu em em có yêu anh không?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+        h1 {
+            color: #d9534f;
+            margin-bottom: 20px;
+        }
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        #accept-btn {
+            background-color: #5cb85c;
+            color: white;
+        }
+        #reject-btn {
+            background-color: #f2f2f2;
+            color: #d9534f;
+            border: 2px solid #d9534f;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform 0.1s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Anh yêu em em có yêu anh không?</h1>
+
+    <div class="buttons-container">
+        <button id="accept-btn" class="btn">Em đồng ý 2 tay 2 chân</button>
+        <button id="reject-btn" class="btn">Ai thèm yêu anh</button>
+    </div>
+
+    <script>
+        const rejectBtn = document.getElementById('reject-btn');
+        let moveCount = 0;
+        const maxMoves = 50;
+
+        rejectBtn.addEventListener('mouseover', () => {
+            if (moveCount < maxMoves) {
+                const container = rejectBtn.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = rejectBtn.getBoundingClientRect();
+
+                const newX = Math.random() * (containerRect.width - btnRect.width);
+                const newY = Math.random() * (containerRect.height - btnRect.height);
+
+                rejectBtn.style.position = 'relative';
+                rejectBtn.style.left = `${newX}px`;
+                rejectBtn.style.top = `${newY}px`;
+                moveCount++;
+            }
+        });
+
+        rejectBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+
+        document.getElementById('accept-btn').addEventListener('click', () => {
+            alert('Yay! Anh biết mà!');
+        });
+    </script>
+
+</body>
+</html>
